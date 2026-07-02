@@ -11,6 +11,8 @@ import ChatHeader from "@/components/ChatHeader";
 import ChatMessages from "@/components/ChatMessages";
 import MessageInput from "@/components/MessageInput";
 import { SocketData } from "@/context/SocketContext";
+import { MessageCircle, Zap, Shield } from "lucide-react";
+
 
 export interface Message {
   _id: string;
@@ -367,7 +369,7 @@ const ChatApp = () => {
 
   if (loading) return <Loading />;
   return (
-    <div className="min-h-screen flex bg-gray-900 text-white relative overflow-hidden">
+    <div className="min-h-screen flex text-white relative overflow-hidden">
       <ChatSidebar
         sidebarOpen={siderbarOpen}
         setSidebarOpen={setSiderbarOpen}
@@ -382,26 +384,67 @@ const ChatApp = () => {
         createChat={createChat}
         onlineUsers={onlineUsers}
       />
-      <div className="flex-1 flex flex-col justify-between p-4 backdrop-blur-xl bg-white/5 border-1 border-white/10">
-        <ChatHeader
-          user={user}
-          setSidebarOpen={setSiderbarOpen}
-          isTyping={isTyping}
-          onlineUsers={onlineUsers}
-        />
+      <div className="flex-1 flex flex-col justify-between p-6 backdrop-blur-xl bg-slate-950/20 border-l border-white/5">
+        {selectedUser ? (
+          <>
+            <ChatHeader
+              user={user}
+              setSidebarOpen={setSiderbarOpen}
+              isTyping={isTyping}
+              onlineUsers={onlineUsers}
+            />
 
-        <ChatMessages
-          selectedUser={selectedUser}
-          messages={messages}
-          loggedInUser={loggedInUser}
-        />
+            <ChatMessages
+              selectedUser={selectedUser}
+              messages={messages}
+              loggedInUser={loggedInUser}
+            />
 
-        <MessageInput
-          selectedUser={selectedUser}
-          message={message}
-          setMessage={handleTyping}
-          handleMessageSend={handleMessageSend}
-        />
+            <MessageInput
+              selectedUser={selectedUser}
+              message={message}
+              setMessage={handleTyping}
+              handleMessageSend={handleMessageSend}
+            />
+          </>
+        ) : (
+          <div className="flex-1 flex flex-col items-center justify-center p-8 relative overflow-hidden">
+            {/* Ambient background glow for welcome panel */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-indigo-500/10 blur-[80px] rounded-full pointer-events-none"></div>
+            
+            <div className="max-w-md text-center z-10 flex flex-col items-center animate-fade-in">
+              <div className="w-20 h-20 bg-gradient-to-tr from-indigo-500 via-indigo-600 to-violet-600 rounded-3xl flex items-center justify-center mb-8 shadow-xl shadow-indigo-500/20 animate-pulse">
+                <MessageCircle className="w-10 h-10 text-white" />
+              </div>
+              
+              <h2 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent mb-3">
+                Welcome to Pulse
+              </h2>
+              
+              <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-8 font-medium">
+                Select a contact from the sidebar or click the <span className="text-indigo-400 font-semibold">+ button</span> to search for users and start a real-time conversation.
+              </p>
+
+              {/* Action features cards */}
+              <div className="grid grid-cols-2 gap-4 w-full text-left">
+                <div className="p-4 bg-white/2 hover:bg-white/5 border border-white/5 rounded-2xl shadow-inner transition-colors duration-300">
+                  <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-3 border border-indigo-500/10">
+                    <Zap className="w-4 h-4" />
+                  </div>
+                  <h4 className="text-white text-xs font-bold mb-1">Instant Delivery</h4>
+                  <p className="text-slate-500 text-[10px] leading-normal">Real-time web sockets make your messages deliver instantly.</p>
+                </div>
+                <div className="p-4 bg-white/2 hover:bg-white/5 border border-white/5 rounded-2xl shadow-inner transition-colors duration-300">
+                  <div className="w-8 h-8 rounded-lg bg-violet-500/10 flex items-center justify-center text-violet-400 mb-3 border border-violet-500/10">
+                    <Shield className="w-4 h-4" />
+                  </div>
+                  <h4 className="text-white text-xs font-bold mb-1">Secure OTP login</h4>
+                  <p className="text-slate-500 text-[10px] leading-normal">Protecting your account using dynamic SMTP email validation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

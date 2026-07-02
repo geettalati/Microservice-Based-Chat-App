@@ -124,34 +124,34 @@ const VerifyOtp = () => {
 
   if (isAuth) redirect("/chat");
   return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center p-4">
+    <div className="min-h-screen flex items-center justify-center p-4">
       <div className="max-w-md w-full">
-        <div className="bg-gray-800 border border-gray-700 rounded-lg p-8">
+        <div className="bg-slate-950/45 backdrop-blur-xl border border-white/5 rounded-3xl p-8 shadow-2xl shadow-indigo-500/5 relative">
           <div className="text-center mb-8 relative">
             <button
-              className="absolute top-0 left-0 p-2 text-gray-300 hover:text-white"
+              className="absolute top-0 left-0 p-2.5 text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-xl transition-all active:scale-95 border border-white/5"
               onClick={() => router.push("/login")}
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
-            <div className="mx-auto w-20 h-20 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
-              <Lock size={40} className="text-white" />
+            <div className="mx-auto w-16 h-16 bg-gradient-to-tr from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/20">
+              <Lock size={30} className="text-white" />
             </div>
-            <h1 className="text-4xl font-bold text-white mb-3">
+            <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent mb-2">
               Verify Your Email
             </h1>
-            <p className="text-gray-300 text-lg">
-              We have sent a 6-digit code to
+            <p className="text-slate-400 text-sm font-medium">
+              We have sent a 6-digit verification code to
             </p>
-            <p className="text-blue-400 font-medium">{email}</p>
+            <p className="text-indigo-400 text-sm font-semibold mt-1 tracking-wide">{email}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-4 text-center">
-                Enter your 6 digit otp here
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4 text-center">
+                Enter your 6-digit OTP here
               </label>
-              <div className="flex justify-center in-checked: space-x-3">
+              <div className="flex justify-center space-x-2.5">
                 {otp.map((digit, index) => (
                   <input
                     key={index}
@@ -164,46 +164,46 @@ const VerifyOtp = () => {
                     onChange={(e) => handleInputChange(index, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(index, e)}
                     onPaste={index === 0 ? handlePaste : undefined}
-                    className="w-12 h-12 text-center text-xl font-bold border-2 border-gray-600 rounded-lg bg-gray-700 text-white"
+                    className="w-11 h-12 text-center text-lg font-bold border border-white/10 rounded-xl bg-white/5 text-indigo-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 transition-all shadow-inner"
                   />
                 ))}
               </div>
             </div>
             {error && (
-              <div className="bg-red-900 border border-red-700 rounded-lg p-3">
-                <p className="text-red-300 text-sm text-center">{error}</p>
+              <div className="bg-rose-500/10 border border-rose-500/25 rounded-xl p-3.5 shadow-md shadow-rose-500/5">
+                <p className="text-rose-400 text-xs font-semibold text-center">{error}</p>
               </div>
             )}
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-4 px-6 rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-650 hover:to-violet-650 text-white py-3.5 px-6 rounded-xl font-bold transition-all duration-300 active:scale-95 shadow-md shadow-indigo-500/10 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               disabled={loading}
             >
               {loading ? (
                 <div className="flex items-center justify-center gap-2">
-                  <Loader2 className="w-5 h-5" />
-                  Verifying...
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <span>Verifying...</span>
                 </div>
               ) : (
                 <div className="flex items-center justify-center gap-2">
                   <span>Verify</span>
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight className="w-4 h-4" />
                 </div>
               )}
             </button>
           </form>
 
-          <div className="mt-6 text-center">
-            <p className="text-gray-400 text-sm mb-4">
-              Din't receive the code?
+          <div className="mt-8 text-center">
+            <p className="text-slate-500 text-xs font-medium mb-2">
+              Didn't receive the code?
             </p>
             {timer > 0 ? (
-              <p className="text-gray-400 text-sm">
-                Resend code in {timer} seconds
+              <p className="text-slate-400 text-xs font-semibold">
+                Resend code in <span className="text-indigo-400">{timer}s</span>
               </p>
             ) : (
               <button
-                className="text-blue-400 hover:text-blue-300 font-medium text-sm disabled:opacity-50"
+                className="text-indigo-400 hover:text-indigo-300 font-bold text-xs transition-colors disabled:opacity-50"
                 disabled={resendLoading}
                 onClick={handleResendOtp}
               >

@@ -54,43 +54,43 @@ const ChatMessages = ({
                   key={uniqueKey}
                 >
                   <div
-                    className={`rounded-lg p-3 max-w-sm ${
+                    className={`rounded-2xl px-4 py-2.5 max-w-md shadow-md text-sm transition-all duration-300 ${
                       isSentByMe
-                        ? "bg-blue-600 text-white"
-                        : "bg-gray-700 text-white"
+                        ? "bg-gradient-to-tr from-indigo-600 to-violet-600 text-white rounded-tr-none shadow-indigo-600/10"
+                        : "bg-white/5 border border-white/5 text-gray-100 rounded-tl-none"
                     }`}
                   >
                     {e.messageType === "image" && e.image && (
-                      <div className="relative group">
+                      <div className="relative group overflow-hidden rounded-xl">
                         <img
                           src={e.image.url}
                           alt="shared image"
-                          className="max-w-full h-auto rounded-lg"
+                          className="max-w-full h-auto rounded-xl hover:scale-105 transition-transform duration-300"
                         />
                       </div>
                     )}
 
-                    {e.text && <p className="mt-1">{e.text}</p>}
+                    {e.text && <p className="mt-0.5 leading-relaxed">{e.text}</p>}
                   </div>
 
                   <div
-                    className={`flex items-center gap-1 text-xs text-gray-400 ${
+                    className={`flex items-center gap-1.5 text-[10px] text-gray-500 font-medium ${
                       isSentByMe ? "pr-2 flex-row-reverse" : "pl-2"
                     }`}
                   >
-                    <span>{moment(e.createdAt).format("hh:mm A . MMM D")}</span>
+                    <span>{moment(e.createdAt).format("hh:mm A · MMM D")}</span>
 
                     {isSentByMe && (
-                      <div className="flex items-center ml-1">
+                      <div className="flex items-center">
                         {e.seen ? (
-                          <div className="flex items-center gap-1 text-blue-400">
-                            <CheckCheck className="w-3 h-3" />
+                          <div className="flex items-center gap-1 text-indigo-400">
+                            <CheckCheck className="w-3.5 h-3.5" />
                             {e.seenAt && (
-                              <span>{moment(e.seenAt).format("hh:mm A")}</span>
+                              <span>seen {moment(e.seenAt).format("hh:mm A")}</span>
                             )}
                           </div>
                         ) : (
-                          <Check className="w-3 h-3 text-gray-500" />
+                          <Check className="w-3.5 h-3.5 text-slate-600" />
                         )}
                       </div>
                     )}
