@@ -1,453 +1,379 @@
-# 💬 Pulse Chat App
-
 <div align="center">
-  <img src="https://img.shields.io/badge/Next.js-15.x-black?style=for-the-badge&logo=next.js" alt="Next.js">
-  <img src="https://img.shields.io/badge/React-19.x-61DAFB?style=for-the-badge&logo=react" alt="React">
-  <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Socket.IO-4.x-010101?style=for-the-badge&logo=socket.io" alt="Socket.IO">
-  <img src="https://img.shields.io/badge/MongoDB-6.x-47A248?style=for-the-badge&logo=mongodb" alt="MongoDB">
-  <img src="https://img.shields.io/badge/Redis-5.x-DC382D?style=for-the-badge&logo=redis" alt="Redis">
-  <img src="https://img.shields.io/badge/RabbitMQ-3.x-FF6600?style=for-the-badge&logo=rabbitmq" alt="RabbitMQ">
+
+<br/>
+
+```
+██████╗ ██╗   ██╗██╗     ███████╗███████╗
+██╔══██╗██║   ██║██║     ██╔════╝██╔════╝
+██████╔╝██║   ██║██║     ███████╗█████╗  
+██╔═══╝ ██║   ██║██║     ╚════██║██╔══╝  
+██║     ╚██████╔╝███████╗███████║███████╗
+╚═╝      ╚═════╝ ╚══════╝╚══════╝╚══════╝
+```
+
+### **Real-time messaging. Microservice architecture. Instant everywhere.**
+
+<br/>
+
+[![Next.js](https://img.shields.io/badge/Next.js-15.x-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-4.x-010101?style=for-the-badge&logo=socket.io&logoColor=white)](https://socket.io)
+[![MongoDB](https://img.shields.io/badge/MongoDB-7.x-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://mongodb.com)
+[![Redis](https://img.shields.io/badge/Redis-7.x-DC382D?style=for-the-badge&logo=redis&logoColor=white)](https://redis.io)
+[![RabbitMQ](https://img.shields.io/badge/RabbitMQ-3.x-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)](https://rabbitmq.com)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
+
+<br/>
+
+> **Pulse** is a production-grade, real-time chat platform engineered with a **4-microservice architecture**, built for developers who refuse to settle for ordinary.
+
+<br/>
+
 </div>
 
-<div align="center">
-  <h3>A modern, real-time chat application built with microservices architecture</h3>
-  <p>Featuring real-time messaging, emoji reactions, file sharing, and secure email-based authentication</p>
-</div>
-
 ---
 
-## 🌟 **Live Demo**
+## ⚡ What Makes Pulse Different
 
-- **🌐 Frontend**: [https://the-pulse-chat-app.vercel.app](https://the-pulse-chat-app.vercel.app)
-- **🔑 Demo Account**: `dummy@gmail.com` | OTP: `123456`
-
----
-
-## ✨ **Features**
-
-### 💬 **Real-time Messaging**
-- ⚡ Instant messaging with WebSocket connections
-- 📝 Support for text messages, images, replies, and forwards
-- 😊 Message reactions with emoji picker
-- ✍️ Typing indicators and online/offline status
-- 👀 Read receipts and message seen status
-- 🗑️ Message deletion with soft delete
-
-### 🔐 **Authentication System**
-- 📧 Email-based OTP authentication (passwordless)
-- 🔑 JWT token management with 15-day expiration
-- 🚦 Rate limiting on OTP requests
-- 🎭 Auto-generated avatars for new users
-- 🔒 Secure session management with Redis
-
-### 📱 **Modern UI/UX**
-- 🎨 Responsive design with Tailwind CSS
-- 🌙 Dark theme with gradient backgrounds
-- 📱 Mobile-optimized with touch interactions
-- ✨ Smooth animations with Framer Motion
-- 🖼️ Image upload with preview and optimization
-
-
----
-
-## 🏗️ **Architecture**
-
-### **Microservices Design**
-
-```mermaid
-graph TB
-    A[Frontend - Next.js] --> B[Chat Service]
-    A --> C[User Service]
-    C --> D[Mail Service]
-    C --> E[Redis Cache]
-    B --> F[MongoDB]
-    C --> F
-    C --> G[RabbitMQ]
-    D --> G
-    B --> H[Cloudinary]
-    
-    style A fill:#61DAFB
-    style B fill:#FF6B6B
-    style C fill:#4ECDC4
-    style D fill:#45B7D1
-    style E fill:#DC382D
-    style F fill:#47A248
-    style G fill:#FF6600
-    style H fill:#3448C5
-```
-
-### **Service Breakdown**
-
-| Service | Technology | Purpose |
-|---------|------------|---------|
-| **Frontend** | Next.js 15 + React 19 | User interface and real-time interactions |
-| **Chat Service** | Express + Socket.IO | Real-time messaging and file uploads |
-| **User Service** | Express + JWT + Redis | Authentication and user management |
-| **Mail Service** | Nodemailer + RabbitMQ | Asynchronous email delivery |
-
----
-
-## 🚀 **Quick Start**
-
-### **Prerequisites**
-- Node.js 18+ 
-- MongoDB
-- Redis
-- RabbitMQ (or CloudAMQP account)
-- Cloudinary account
-- Gmail account for SMTP
-
-### **Installation**
-
-1. **Clone the repository**
-   ```bash
-    git clone https://github.com/geettalati/pulse-chat-app.git
-   cd pulse-chat-app
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Environment Setup**
-   
-   Create `.env` files for each service:
-
-   **Backend/Chat/.env**
-   ```env
-   PORT=5002
-   MONGO_URI=mongodb://localhost:27017/chatapp
-   JWT_SECRET=your_jwt_secret_here
-   USER_SERVICE=http://localhost:5000
-   Cloud_Name=your_cloudinary_name
-   Api_Key=your_cloudinary_key
-   Api_Secret=your_cloudinary_secret
-   ```
-
-   **Backend/User/.env**
-   ```env
-   PORT=5000
-   MONGO_URI=mongodb://localhost:27017/chatapp
-   JWT_SECRET=your_jwt_secret_here
-   REDIS_URL=redis://localhost:6379
-   CLOUDAMQP_URL=amqp://localhost:5672
-   ```
-
-   **Backend/Mail/.env**
-   ```env
-   PORT=5001
-   CLOUDAMQP_URL=amqp://localhost:5672
-   EMAIL_USER=your_gmail@gmail.com
-   EMAIL_PASSWORD=your_app_password
-   ```
-
-4. **Start all services**
-   ```bash
-   npm run dev
-   ```
-
-   Or start individual services:
-   ```bash
-   # Frontend (port 3000)
-   cd frontend && npm run dev
-
-   # Chat Service (port 5002)
-   cd backend/chat && npm run dev
-
-   # User Service (port 5000)
-   cd backend/user && npm run dev
-
-   # Mail Service (port 5001)
-   cd backend/mail && npm run dev
-   ```
-
----
-
-## 🛠️ **Technology Stack**
-
-### **Frontend**
-- **Framework**: Next.js 15 with React 19
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS 4.x
-- **State Management**: React Context API
-- **Real-time**: Socket.IO Client
-- **HTTP Client**: Axios
-- **Authentication**: JWT + js-cookie
-- **Animations**: Framer Motion
-
-### **Backend Services**
-- **Runtime**: Node.js with TypeScript (ES Modules)
-- **Framework**: Express 5.x
-- **Database**: MongoDB with Mongoose
-- **Cache**: Redis 5.x
-- **Queue**: RabbitMQ (amqplib)
-- **Real-time**: Socket.IO 4.8.x
-- **File Storage**: Cloudinary
-- **Email**: Nodemailer with Gmail SMTP
-- **Authentication**: JWT
-
----
-
-## 📁 **Project Structure**
+Most chat apps are monoliths pretending to be scalable. **Pulse is built differently** — every concern is isolated, every service is independently deployable, and the whole system talks through an async message bus.
 
 ```
-pulse-chat-app/
-├── 📁 frontend/                    # Next.js 15 Application
-│   ├── 📁 src/
-│   │   ├── 📁 app/                 # Next.js App Router
-│   │   │   ├── 📁 chat/            # Main chat interface
-│   │   │   ├── 📁 login/           # Authentication pages
-│   │   │   ├── 📁 verify/          # OTP verification
-│   │   │   └── 📁 profile/         # User settings
-│   │   ├── 📁 components/          # Reusable React components
-│   │   │   ├── 📄 ChatMessages.tsx
-│   │   │   ├── 📄 MessageInput.tsx
-│   │   │   ├── 📄 ChatSidebar.tsx
-│   │   │   └── 📄 ReactionPicker.tsx
-│   │   └── 📁 context/             # React Context providers
-│   │       ├── 📄 AppContext.tsx   # Global app state
-│   │       └── 📄 SocketContext.tsx # Socket.IO management
-├── 📁 backend/
-│   ├── 📁 chat/                    # Real-time messaging service
-│   │   ├── 📁 src/
-│   │   │   ├── 📁 config/          # Configuration files
-│   │   │   ├── 📁 controllers/     # Business logic
-│   │   │   ├── 📁 models/          # MongoDB schemas
-│   │   │   ├── 📁 routes/          # Express routes
-│   │   │   └── 📁 middlewares/     # Authentication & validation
-│   ├── 📁 user/                    # Authentication service
-│   │   ├── 📁 src/
-│   │   │   ├── 📁 config/          # DB, Redis, RabbitMQ setup
-│   │   │   ├── 📁 controllers/     # Auth logic
-│   │   │   ├── 📁 model/           # User schema
-│   │   │   └── 📁 routes/          # User routes
-│   └── 📁 mail/                    # Email service
-│       └── 📁 src/
-│           ├── 📄 consumer.ts      # RabbitMQ consumer
-│           └── 📄 index.ts         # Service entry point
-├── 📄 package.json                # Root package configuration
-├── 📄 WARP.md                     # Development guide
-└── 📄 README.md                   # This file
+┌─────────────────────────────────────────────────────┐
+│                  CLIENT (Next.js 15)                │
+│         Real-time UI · OTP Auth · Image Upload      │
+└──────────────────┬──────────────────────────────────┘
+                   │ HTTP + WebSocket (Socket.IO)
+     ┌─────────────┼──────────────┐
+     │                            │
+┌────▼─────┐              ┌───────▼──────┐
+│  USER    │              │   CHAT       │
+│ SERVICE  │              │  SERVICE     │
+│ :5000    │              │  :5002       │
+│          │              │              │
+│ • JWT    │              │ • Messages   │
+│ • OTP    │              │ • Socket.IO  │
+│ • Redis  │              │ • Cloudinary │
+└────┬─────┘              └──────────────┘
+     │ RabbitMQ (amqp)
+┌────▼─────┐
+│  MAIL    │
+│ SERVICE  │
+│  :5001   │
+│          │
+│ • SMTP   │
+│ • Queue  │
+│ • OTP    │
+└──────────┘
+
+     Infrastructure (Docker Compose)
+     ├── MongoDB    :27017
+     ├── Redis      :6379
+     └── RabbitMQ   :5672 / :15672
 ```
 
 ---
 
-## 🔄 **Data Flow**
+## 🏗️ Architecture Deep Dive
 
-### **Authentication Flow**
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant F as Frontend
-    participant US as User Service
-    participant R as RabbitMQ
-    participant MS as Mail Service
-    participant Redis as Redis Cache
-    
-    U->>F: Enter email
-    F->>US: POST /login
-    US->>Redis: Store OTP
-    US->>R: Publish email job
-    R->>MS: Consume email job
-    MS->>U: Send OTP email
-    U->>F: Enter OTP
-    F->>US: POST /verify
-    US->>Redis: Validate OTP
-    US->>F: Return JWT token
+### Service Breakdown
+
+| Service | Port | Responsibility | Database |
+|---------|------|----------------|----------|
+| **Frontend** | `3000` | Next.js 15 App — UI, routing, socket connection | — |
+| **User Service** | `5000` | Authentication, OTP generation, JWT issuance, user registry | MongoDB + Redis |
+| **Chat Service** | `5002` | Messages, conversations, image uploads, Socket.IO gateway | MongoDB + Cloudinary |
+| **Mail Service** | `5001` | RabbitMQ consumer, SMTP delivery of OTP emails | — |
+
+### Data Flow: Authentication
+
+```
+User enters email
+     │
+     ▼
+User Service → generates OTP → publishes to RabbitMQ [send-otp]
+                                          │
+                                          ▼
+                               Mail Service (consumer)
+                                          │
+                                          ▼
+                               Gmail SMTP → OTP to inbox
+                                          
+User enters OTP
+     │
+     ▼
+User Service → verifies OTP from Redis → issues JWT → sets cookie
 ```
 
-### **Real-time Messaging Flow**
-```mermaid
-sequenceDiagram
-    participant U1 as User 1
-    participant F1 as Frontend 1
-    participant CS as Chat Service
-    participant DB as MongoDB
-    participant F2 as Frontend 2
-    participant U2 as User 2
-    
-    U1->>F1: Type message
-    F1->>CS: Send via Socket.IO
-    CS->>DB: Save message
-    CS->>F1: Broadcast to room
-    CS->>F2: Broadcast to room
-    F2->>U2: Display message
+### Data Flow: Real-time Messaging
+
+```
+User sends message
+     │
+     ▼
+Chat Service (REST) → saves to MongoDB → uploads image to Cloudinary
+     │
+     ▼
+Socket.IO → emits [newMessage] → all users in chat room
+     │
+     ▼
+ChatMessages component re-renders → message appears instantly
 ```
 
 ---
 
-## 🌐 **API Documentation**
+## ✨ Feature Showcase
 
-### **User Service Endpoints**
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/api/v1/login` | Send OTP to email |
-| `POST` | `/api/v1/verify` | Verify OTP and login |
-| `GET` | `/api/v1/me` | Get current user |
-| `GET` | `/api/v1/user/all` | Get all users |
-| `PUT` | `/api/v1/update-profile-pic` | Update profile picture |
+### 🔐 Passwordless Auth
+No passwords. Ever. Enter your email → get a 6-digit OTP → verify → you're in. JWTs are signed and stored in cookies for 15 days. OTPs live in Redis with TTL.
 
-### **Chat Service Endpoints**
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/api/v1/chat/new` | Create new chat |
-| `GET` | `/api/v1/chat/all` | Get user's chats |
-| `POST` | `/api/v1/message` | Send message |
-| `GET` | `/api/v1/message/:chatId` | Get chat messages |
-| `POST` | `/api/v1/message/reaction` | Add reaction |
-| `DELETE` | `/api/v1/messages/:messageId` | Delete message |
+### ⚡ Real-Time Everything
+- **Messages** delivered via Socket.IO rooms — no polling
+- **Typing indicators** with automatic stop-typing detection
+- **Online/offline** presence tracked per socket connection
+- **Read receipts** with `seen` timestamps per message
 
-### **Socket.IO Events**
-| Event | Description |
-|-------|-------------|
-| `newMessage` | New message received |
-| `messageReaction` | Message reaction added |
-| `messageDeleted` | Message deleted |
-| `typing` | User is typing |
-| `userTyping` | Show typing indicator |
-| `getOnlineUser` | Online users list |
+### 🖼️ Rich Media
+Images upload directly to **Cloudinary CDN** — optimized, fast, globally cached. Preview before sending, remove with one click.
+
+### 🏢 Microservices
+Four independent services, each with its own `package.json`, `tsconfig.json`, and `.env`. Kill and restart any one service without touching the others. Scale horizontally. Ship independently.
 
 ---
 
-## 🔧 **Development**
+## 🛠️ Tech Stack
 
-### **Development Commands**
+### Frontend
+| Tech | Role |
+|------|------|
+| **Next.js 15** | App Router, SSR, optimized builds |
+| **React 19** | Component model, hooks |
+| **TypeScript** | End-to-end type safety |
+| **Tailwind CSS v4** | Utility-first styling with JIT |
+| **Socket.IO Client** | Real-time WebSocket connection |
+| **Axios** | HTTP client with interceptors |
+| **Lucide React** | Crisp, consistent icon library |
+| **Plus Jakarta Sans** | Premium Google Font |
+
+### Backend
+| Tech | Role |
+|------|------|
+| **Node.js + Express** | REST API servers |
+| **TypeScript** | Strongly typed services |
+| **Socket.IO** | WebSocket gateway |
+| **Mongoose** | MongoDB ODM |
+| **Nodemailer** | SMTP email transport |
+| **amqplib** | RabbitMQ messaging client |
+| **ioredis** | Redis client for OTP + sessions |
+| **jsonwebtoken** | JWT auth tokens |
+| **dotenv** | Environment config |
+
+### Infrastructure
+| Tech | Role |
+|------|------|
+| **MongoDB** | Primary data store |
+| **Redis** | OTP cache + session data |
+| **RabbitMQ** | Async message queue (mail delivery) |
+| **Cloudinary** | Image hosting + CDN |
+| **Docker Compose** | One-command infra spin-up |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
 ```bash
-# Start all services concurrently
+node >= 20
+npm >= 9
+Docker Desktop (running)
+```
+
+### 1. Clone the Repo
+
+```bash
+git clone https://github.com/geettalati/PULSE.git
+cd PULSE
+```
+
+### 2. Configure Environment Variables
+
+Each service needs a `.env` file. Templates below:
+
+#### `backend/user/.env`
+```env
+PORT=5000
+MONGO_URL=mongodb://localhost:27017/pulse-users
+REDIS_URL=redis://localhost:6379
+JWT_SECRET=your_jwt_secret_here
+Rabbitmq_Host=localhost
+Rabbitmq_Username=guest
+Rabbitmq_Password=guest
+```
+
+#### `backend/chat/.env`
+```env
+PORT=5002
+MONGO_URL=mongodb://localhost:27017/pulse-chat
+JWT_SECRET=your_jwt_secret_here
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
+
+#### `backend/mail/.env`
+```env
+PORT=5001
+USER=your_gmail@gmail.com
+PASSWORD=your_16_char_google_app_password
+```
+
+> **Note:** `PASSWORD` must be a [Google App Password](https://myaccount.google.com/apppasswords), not your regular Gmail password. Enable 2-Step Verification first.
+
+#### `frontend/.env.local`
+```env
+NEXT_PUBLIC_USER_SERVICE=http://localhost:5000
+NEXT_PUBLIC_CHAT_SERVICE=http://localhost:5002
+```
+
+### 3. Start Infrastructure
+
+```bash
+# Starts MongoDB, Redis, and RabbitMQ in Docker
+docker compose up -d
+```
+
+Verify everything is running:
+```bash
+docker compose ps
+```
+
+### 4. Install Dependencies
+
+```bash
+# From root — installs all 4 services at once (npm workspaces)
+npm install
+```
+
+### 5. Run the App
+
+```bash
+# Starts all 4 services concurrently with hot-reload
+npm run dev
+```
+
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:3000 |
+| User API | http://localhost:5000 |
+| Chat API | http://localhost:5002 |
+| Mail Service | http://localhost:5001 |
+| RabbitMQ Dashboard | http://localhost:15672 (guest/guest) |
+
+---
+
+## 📁 Project Structure
+
+```
+PULSE/
+├── 📦 package.json              # Root monorepo workspace config
+├── 🐳 docker-compose.yml        # MongoDB + Redis + RabbitMQ
+├── 🚫 .gitignore
+│
+├── 🌐 frontend/                 # Next.js 15 App
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── layout.tsx       # Root layout + providers
+│   │   │   ├── globals.css      # Design system + fonts
+│   │   │   ├── chat/page.tsx    # Main chat view
+│   │   │   ├── login/page.tsx   # Email entry
+│   │   │   ├── verify/page.tsx  # OTP verification
+│   │   │   └── profile/         # User profile management
+│   │   ├── components/
+│   │   │   ├── ChatSidebar.tsx  # Contact list + new chat
+│   │   │   ├── ChatHeader.tsx   # User info + online status
+│   │   │   ├── ChatMessages.tsx # Message thread + read receipts
+│   │   │   ├── MessageInput.tsx # Compose bar + image upload
+│   │   │   ├── VerifyOtp.tsx    # OTP digit inputs
+│   │   │   └── Loading.tsx      # Full-screen loader
+│   │   └── context/
+│   │       ├── AppContext.tsx   # Global auth + data state
+│   │       └── SocketContext.tsx # Socket.IO connection
+│   └── tsconfig.json
+│
+├── 🔧 backend/
+│   ├── user/                    # Auth microservice (:5000)
+│   │   └── src/
+│   │       ├── index.ts
+│   │       ├── controllers/     # Login, verify, profile handlers
+│   │       ├── models/          # User schema
+│   │       ├── routes/          # Express routes
+│   │       └── config/          # DB, Redis, RabbitMQ setup
+│   │
+│   ├── chat/                    # Messaging microservice (:5002)
+│   │   └── src/
+│   │       ├── index.ts
+│   │       ├── controllers/     # Message + chat handlers
+│   │       ├── models/          # Message, Chat schemas
+│   │       ├── routes/
+│   │       └── socket/          # Socket.IO event handlers
+│   │
+│   └── mail/                    # Email microservice (:5001)
+│       └── src/
+│           ├── index.ts
+│           └── consumer.ts      # RabbitMQ consumer + SMTP sender
+```
+
+---
+
+## 🔄 Daily Development Workflow
+
+```bash
+# 1. Start the databases (only once per day)
+docker compose up -d
+
+# 2. Run the full stack with hot-reload
 npm run dev
 
-# Build all services
-npm run build
+# 3. Code freely — changes auto-reload the affected service
 
-# Start production build
-npm start
-
-# Lint frontend code
-cd frontend && npm run lint
-```
-
-### **TypeScript Configuration**
-- **Backend**: ES2020 target, NodeNext modules
-- **Frontend**: ES2017 target, Next.js integration
-- **Path aliases**: `@/*` for frontend imports
-
-### **Database Schemas**
-
-**User Schema**
-```typescript
-interface IUser {
-  name: string;
-  email: string;
-  profilePic?: string;
-}
-```
-
-**Chat Schema**
-```typescript
-interface IChat {
-  users: string[];
-  latestMessage: {
-    text: string;
-    sender: string;
-  };
-}
-```
-
-**Message Schema**
-```typescript
-interface IMessage {
-  chatId: ObjectId;
-  sender: string;
-  text?: string;
-  image?: { url: string; publicId: string };
-  messageType: "text" | "image" | "deleted" | "reply" | "forward";
-  reactions?: { userId: string; emoji: string }[];
-  repliedMessage?: object;
-}
+# 4. When done, stop the app (Ctrl+C)
+#    Optionally stop Docker too to free resources:
+docker compose down
 ```
 
 ---
 
-## 🚀 **Deployment**
+## 🌟 Key Design Decisions
 
-### **Production Deployment**
-The application is deployed across multiple platforms:
+**Why microservices?**  
+Each service has a single responsibility. The mail service never needs to know about message schemas. The chat service never touches auth logic. They only share a RabbitMQ bus. This keeps each codebase small, testable, and independently deployable.
 
-- **Frontend**: Deployed on [Vercel](https://vercel.com)
-- **Backend Services**: Deployed on [Render.com](https://render.com)
-- **Database**: MongoDB Atlas
-- **Cache**: Redis Cloud
-- **Queue**: CloudAMQP
-- **File Storage**: Cloudinary
+**Why Redis for OTP?**  
+OTPs are inherently ephemeral — they should expire and never be queried across services. Redis TTL is the perfect fit. No extra schema, no migration, no mess.
 
-### **Environment Variables**
-Make sure to set up all required environment variables in your deployment platform:
+**Why RabbitMQ for email?**  
+Sending SMTP email is slow (300–800ms). If the User Service called the Mail Service directly, every login would feel sluggish. By publishing to a queue, the login API returns instantly while the mail sends async in the background.
 
-- Database URLs (MongoDB, Redis)
-- API keys (Cloudinary, JWT secret)
-- Service URLs for inter-service communication
-- Email credentials for SMTP
+**Why Cloudinary?**  
+No S3 config overhead. Free tier handles development. Images are optimized, CDN-cached and come back as URLs — no binary blobs polluting the database.
 
 ---
 
-## 🤝 **Contributing**
+## 👤 Author
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+**Geet Talati**  
+Crafted with 💜 and clean architecture
 
-### **Development Guidelines**
-- Follow TypeScript best practices
-- Use ESLint and Prettier for code formatting
-- Write meaningful commit messages
-- Test your changes thoroughly
-- Update documentation as needed
-
----
-
-## 📝 **License**
-
-This project is licensed under the ISC License. See the [LICENSE](LICENSE) file for details.
-
----
-
-## 👨‍💻 **Author**
-
-**Geet Talati**
-- GitHub: [@geettalati](https://github.com/geettalati)
-- Email: 2340401112@stu.manit.ac.in
-
----
-
-## 🙏 **Acknowledgments**
-
-- [Next.js](https://nextjs.org/) for the amazing React framework
-- [Socket.IO](https://socket.io/) for real-time communication
-- [Tailwind CSS](https://tailwindcss.com/) for utility-first styling
-- [MongoDB](https://mongodb.com/) for the flexible database
-- [Cloudinary](https://cloudinary.com/) for image management
-
----
-
-## 📊 **Project Stats**
-
-<div align="center">
-  <img src="https://img.shields.io/github/stars/geettalati/pulse-chat-app?style=social" alt="Stars">
-  <img src="https://img.shields.io/github/forks/geettalati/pulse-chat-app?style=social" alt="Forks">
-  <img src="https://img.shields.io/github/issues/geettalati/pulse-chat-app" alt="Issues">
-  <img src="https://img.shields.io/github/license/geettalati/pulse-chat-app" alt="License">
-</div>
+[![GitHub](https://img.shields.io/badge/GitHub-geettalati-181717?style=for-the-badge&logo=github)](https://github.com/geettalati)
 
 ---
 
 <div align="center">
-  <h3>⭐ Star this repo if you found it helpful!</h3>
-  <p>Made with ❤️ and lots of ☕</p>
+
+**If you found this useful, drop a ⭐ — it means the world.**
+
+<br/>
+
+*Built with microservices. Styled with intention. Shipped with love.*
+
 </div>
-
-
-
