@@ -1,0 +1,19 @@
+{
+  "name": "pulse-chat-app",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend/chat",
+    "backend/user",
+    "backend/mail"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w frontend\" \"npm run dev -w backend/chat\" \"npm run dev -w backend/user\" \"npm run dev -w backend/mail\"",
+    "build": "npm run build --workspaces",
+    "start": "concurrently \"npm start -w frontend\" \"npm start -w backend/chat\" \"npm start -w backend/user\" \"npm start -w backend/mail\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
