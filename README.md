@@ -37,39 +37,47 @@
 
 Most chat apps are monoliths pretending to be scalable. **Pulse is built differently** — every concern is isolated, every service is independently deployable, and the whole system talks through an async message bus.
 
-```
-┌─────────────────────────────────────────────────────┐
-│                  CLIENT (Next.js 15)                │
-│         Real-time UI · OTP Auth · Image Upload      │
-└──────────────────┬──────────────────────────────────┘
-                   │ HTTP + WebSocket (Socket.IO)
-     ┌─────────────┼──────────────┐
-     │                            │
-┌────▼─────┐              ┌───────▼──────┐
-│  USER    │              │   CHAT       │
-│ SERVICE  │              │  SERVICE     │
-│ :5000    │              │  :5002       │
-│          │              │              │
-│ • JWT    │              │ • Messages   │
-│ • OTP    │              │ • Socket.IO  │
-│ • Redis  │              │ • Cloudinary │
-└────┬─────┘              └──────────────┘
-     │ RabbitMQ (amqp)
-┌────▼─────┐
-│  MAIL    │
-│ SERVICE  │
-│  :5001   │
-│          │
-│ • SMTP   │
-│ • Queue  │
-│ • OTP    │
-└──────────┘
+```mermaid
+graph TD
+    classDef client fill:#3178C6,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef svc fill:#47A248,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef db fill:#DC382D,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef broker fill:#FF6600,stroke:#fff,stroke-width:2px,color:#fff;
+    
+    Client["Client App (Next.js 15)"]:::client
+    
+    subgraph Services ["Microservices Layer"]
+        UserService["User Service (:5000)"]:::svc
+        ChatService["Chat Service (:5002)"]:::svc
+        MailService["Mail Service (:5001)"]:::svc
+    end
+    
+    subgraph Data ["Databases & Cache"]
+        MongoDB[("MongoDB (Port 27017)")]:::db
+        Redis[("Redis (Port 6379)")]:::db
+    end
+    
+    subgraph Brokers ["Message Brokers & External CDNs"]
+        RabbitMQ{{"RabbitMQ (Port 5672)"}}:::broker
+        Cloudinary["Cloudinary CDN"]:::broker
+    end
 
-     Infrastructure (Docker Compose)
-     ├── MongoDB    :27017
-     ├── Redis      :6379
-     └── RabbitMQ   :5672 / :15672
+    Client -- "HTTP (Auth, Profile)" --> UserService
+    Client -- "HTTP & WebSockets (Socket.IO)" --> ChatService
+    
+    UserService -- "Read/Write User Data" --> MongoDB
+    UserService -- "Cache OTP & Rate Limits" --> Redis
+    UserService -- "Publish 'send-otp'" --> RabbitMQ
+    
+    ChatService -- "Read/Write Chats & Messages" --> MongoDB
+    ChatService -- "Fetch User Profile (HTTP)" --> UserService
+    ChatService -- "Upload Image Media" --> Cloudinary
+    
+    RabbitMQ -- "Consume OTP Jobs" --> MailService
+    MailService -- "Send SMTP Emails" --> SMTP[Gmail SMTP Server]
+    SMTP -- "Deliver Email" --> UserInbox["User's Email Inbox"]
 ```
+
 
 ---
 
@@ -86,37 +94,95 @@ Most chat apps are monoliths pretending to be scalable. **Pulse is built differe
 
 ### Data Flow: Authentication
 
-```
-User enters email
-     │
-     ▼
-User Service → generates OTP → publishes to RabbitMQ [send-otp]
-                                          │
-                                          ▼
-                               Mail Service (consumer)
-                                          │
-                                          ▼
-                               Gmail SMTP → OTP to inbox
-                                          
-User enters OTP
-     │
-     ▼
-User Service → verifies OTP from Redis → issues JWT → sets cookie
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Frontend as Next.js Client
+    participant UserService as User Service
+    participant Redis as Redis Cache
+    participant RabbitMQ as RabbitMQ Queue
+    participant MailService as Mail Service
+    actor Gmail as SMTP Server
+
+    User->>Frontend: Enter email on Login page
+    Frontend->>UserService: POST /api/v1/user/login { email }
+    
+    critical Check Rate Limit & Generate OTP
+        UserService->>Redis: Check/Set "otp:ratelimit:email" (TTL: 60s)
+        UserService->>Redis: Store OTP "otp:email" (TTL: 300s)
+        UserService->>RabbitMQ: Publish job to "send-otp" queue
+    end
+    
+    UserService-->>Frontend: Return 200 OK (OTP Sent)
+    
+    par Async Processing of Mail Job
+        RabbitMQ->>MailService: Deliver "send-otp" message
+        MailService->>Gmail: Nodemailer sends SMTP request
+        Gmail->>User: Delivers OTP email to inbox
+    end
+    
+    User->>Frontend: Enter 6-digit OTP
+    Frontend->>UserService: POST /api/v1/user/verify { email, otp }
+    
+    UserService->>Redis: Retrieve and delete "otp:email"
+    
+    alt OTP is Correct & Valid
+        UserService->>UserService: Find or Create User in MongoDB
+        UserService->>UserService: Generate JWT Token (15 days)
+        UserService-->>Frontend: Return 200 OK with User data & JWT
+        Frontend->>Frontend: Store token, establish Socket connection
+        Frontend->>User: Redirect to Chat workspace
+    else OTP is Invalid or Expired
+        UserService-->>Frontend: Return 400 Bad Request
+        Frontend->>User: Show invalid/expired code error
+    end
 ```
 
 ### Data Flow: Real-time Messaging
 
-```
-User sends message
-     │
-     ▼
-Chat Service (REST) → saves to MongoDB → uploads image to Cloudinary
-     │
-     ▼
-Socket.IO → emits [newMessage] → all users in chat room
-     │
-     ▼
-ChatMessages component re-renders → message appears instantly
+```mermaid
+sequenceDiagram
+    autonumber
+    actor UserA as Sender (User A)
+    participant FrontendA as Frontend A
+    participant ChatService as Chat Service
+    participant Cloudinary as Cloudinary CDN
+    participant MongoDB as MongoDB Database
+    participant SocketIO as Socket.IO Server
+    participant FrontendB as Frontend B
+    actor UserB as Receiver (User B)
+
+    UserA->>FrontendA: Send message (optional image attachment)
+    
+    alt Image File Attached
+        FrontendA->>ChatService: POST /api/v1/chat/message (FormData)
+        ChatService->>Cloudinary: Upload raw media file
+        Cloudinary-->>ChatService: Return secure URL & public ID
+    else Text Only
+        FrontendA->>ChatService: POST /api/v1/chat/message (JSON)
+    end
+    
+    Note over ChatService, SocketIO: Determine if Receiver is currently active in the same Chat Room
+    
+    alt Receiver is in Chat Room
+        ChatService->>MongoDB: Save Message (seen: true, seenAt: Now)
+    else Receiver is Offline/Elsewhere
+        ChatService->>MongoDB: Save Message (seen: false)
+    end
+    
+    ChatService->>MongoDB: Update Chat (latestMessage, updatedAt)
+    
+    par Socket Events Broadcast
+        ChatService->>SocketIO: Broadcast "newMessage" to Chat Room
+        SocketIO-->>FrontendA: Event: "newMessage" (Render Sent status)
+        SocketIO-->>FrontendB: Event: "newMessage" (Render Message / Play notification)
+    end
+    
+    opt Receiver is Active in Chat Room
+        ChatService->>SocketIO: Emit "messagesSeen" to Sender (User A)
+        SocketIO-->>FrontendA: Event: "messagesSeen" (Render blue double-check mark)
+    end
 ```
 
 ---
